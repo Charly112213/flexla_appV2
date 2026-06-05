@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flexla — Contacter Flexla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flexla-design-system.css">
+<style>
+body{ background:#0a0a0a; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px 16px; }
+.phone{ background:#000; border:1px solid #1f1f1f; border-radius:42px; padding:14px;
+  box-shadow:0 30px 60px rgba(0,0,0,.55); width:412px; max-width:100%; }
+.screen{ position:relative; height:840px; max-height:calc(100vh - 80px);
+  border-radius:30px; overflow:hidden; background:#000; display:flex; flex-direction:column; }
+.notch{ width:120px; height:5px; background:#1c1c1c; border-radius:3px; margin:12px auto 2px; flex-shrink:0; }
+.content{ flex:1; overflow-y:auto; padding:26px 20px 96px; }
+
+.header{ display:flex; align-items:center; gap:14px; margin-bottom:8px; }
+.back-btn{ width:36px; height:36px; flex-shrink:0; background:var(--bg-card);
+  border:1px solid var(--border-card); border-radius:var(--radius-input);
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  transition:transform var(--t-micro) var(--ease-out-expo); }
+.back-btn:active{ transform:scale(.92); }
+.back-btn svg{ width:17px; height:17px; stroke:var(--text-main); fill:none; }
+.header-title{ font-family:var(--font-title); font-size:26px; font-weight:400; letter-spacing:.3px; }
+.intro{ font-size:13px; color:var(--text-meta); line-height:1.5; margin:14px 0 24px; }
+
+.field-wrap{ display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+.field-label{ font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--text-sub); }
+select.input{ -webkit-appearance:none; appearance:none; cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23555' stroke-width='2'><path d='M3 5l4 4 4-4'/></svg>");
+  background-repeat:no-repeat; background-position:right 16px center; padding-right:42px; }
+textarea.input{ min-height:130px; resize:vertical; font-family:var(--font-stack); line-height:1.5; }
+.err{ font-size:12px; color:var(--status-urgent); min-height:14px; margin-bottom:4px; }
+.btn-primary{ width:100%; }
+
+/* État de succès */
+.sent{ display:none; text-align:center; padding:40px 10px; }
+.sent.show{ display:block; animation:stepIn var(--t-std) var(--ease-out-expo); }
+.sent .ico{ width:64px; height:64px; border-radius:50%; margin:0 auto 18px;
+  background:rgba(76,175,80,.12); display:flex; align-items:center; justify-content:center; }
+.sent .ico svg{ width:30px; height:30px; stroke:var(--status-ok); fill:none; }
+.sent .t{ font-family:var(--font-title); font-size:24px; }
+.sent .s{ font-size:13px; color:var(--text-sub); margin-top:10px; line-height:1.5; }
+@keyframes stepIn{ from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+
+.navbar{ position:absolute; bottom:0; left:0; right:0; background:var(--bg-navbar);
+  border-top:1px solid var(--border-card); padding:10px 0 20px;
+  display:flex; justify-content:space-around; align-items:center; }
+.nav-item{ display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; padding:0 4px; }
+.nav-item svg{ width:21px; height:21px; stroke:var(--placeholder); fill:none; }
+.nav-item span{ font-size:9px; letter-spacing:.3px; color:var(--text-disabled); }
+.nav-item.active svg{ stroke:var(--accent); }
+.nav-item.active span{ color:var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="phone"><div class="screen">
+  <div class="notch"></div>
+
+  <div class="content">
+    <div class="header">
+      <div class="back-btn"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="header-title">Contacter Flexla</div>
+    </div>
+    <div class="intro">Une question, un souci ? Choisissez l'objet, écrivez votre message, on vous répond sous 24 h.</div>
+
+    <form id="contact-form" novalidate>
+      <div class="field-wrap">
+        <div class="field-label">Objet</div>
+        <select class="input" id="objet">
+          <option>Question sur mon contrat</option>
+          <option>Problème avec mon véhicule</option>
+          <option>Question sur une échéance</option>
+          <option>Demande de document</option>
+          <option>Signaler un bug</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="field-wrap">
+        <div class="field-label">Message</div>
+        <textarea class="input" id="message" placeholder="Décrivez votre demande…"></textarea>
+      </div>
+      <div class="err" id="err"></div>
+      <button class="btn-primary" type="submit" id="send-contact">Envoyer</button>
+    </form>
+
+    <div class="sent" id="sent">
+      <div class="ico"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <div class="t">Message envoyé</div>
+      <div class="s">L'équipe Flexla vous répond sous 24 h.</div>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      <span>Accueil</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span>Compte</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+      <span>Contrat</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Échéances</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span>Entretiens</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 2 2 2-2 2 2 3 2V4a2 2 0 0 0-2-2z"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="13" y2="13"/></svg>
+      <span>Factures</span>
+    </div>
+  </nav>
+
+</div></div>
+
+<script src="app.js"></script>
+<script>
+  flexlaRequireAuth(); flexlaWireNav();
+  (function(){
+    var form=document.getElementById('contact-form');
+    var objet=document.getElementById('objet'), message=document.getElementById('message'), err=document.getElementById('err');
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(message.value.trim().length<5){ err.textContent="Écrivez un message un peu plus détaillé."; message.focus(); return; }
+      err.textContent="";
+      flexlaWithSending(document.getElementById('send-contact'),"Envoi…",function(){
+        return flexlaSendMail("Contact chauffeur — "+objet.value, {
+          "Objet": objet.value,
+          "Message": message.value.trim()
+        });
+      }).then(function(){
+        form.style.display="none";
+        document.getElementById('sent').classList.add('show');
+      });
+    });
+  })();
+</script>
+</body>
+</html>

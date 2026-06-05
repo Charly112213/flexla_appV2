@@ -1,0 +1,482 @@
+/* ============================================================
+   FLEXLA — DESIGN SYSTEM
+   Fichier CSS unique à importer dans chaque page de l'app.
+   <link rel="stylesheet" href="flexla-design-system.css">
+   Version 1.0 — Juin 2026
+   Charte validée boss : NE PAS modifier #CBFF1E ni les fonds.
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   1. DESIGN TOKENS
+   ---------------------------------------------------------- */
+:root {
+  /* Couleurs — fonds */
+  --bg-main:        #000000;
+  --bg-card:        #111111;
+  --bg-subtle:      #1A1A1A;
+  --bg-navbar:      #0A0A0A;
+  --bg-tesla:       #0D0D0D;
+
+  /* Couleurs — bordures */
+  --border-card:    #1A1A1A;
+  --border-strong:  #222222;
+  --border-banner:  #1E1E1E;
+
+  /* Couleurs — texte */
+  --text-main:      #FFFFFF;
+  --text-sub:       #555555;
+  --text-meta:      #444444;
+  --text-disabled:  #333333;
+  --text-micro:     #222222;
+  --placeholder:    #2E2E2E;
+
+  /* Couleur accent — RÉSERVÉE (boss) */
+  --accent:         #CBFF1E;
+
+  /* Statuts — couleur UNIQUEMENT pour signaler un état */
+  --status-ok:      #4CAF50;
+  --status-warn:    #FF9800;
+  --status-urgent:  #F44336;
+
+  /* Typographie — charte Flexla
+     Anton      = titres & gros chiffres d'impact (1 seul poids, déjà très gras)
+     Montserrat = logo (900/Black) + corps de texte (lisible) */
+  --font-stack: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  --font-title: 'Anton', sans-serif;   /* titres & gros chiffres uniquement */
+  --font-logo:  'Montserrat', sans-serif;
+
+  /* Espacements */
+  --pad-container:  24px;
+  --gap-section:    30px;
+  --gap-card:       12px;
+  --pad-card-v:     20px;
+  --pad-card-h:     16px;
+
+  /* Border-radius — registre "industriel" : net mais pas angle droit pur */
+  --radius-card:    8px;
+  --radius-input:   8px;
+  --radius-btn:     8px;
+  --radius-banner:  8px;
+
+  /* Layout */
+  --max-width:      400px;
+
+  /* Courbes d'animation */
+  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring:    cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth:    cubic-bezier(0.42, 0, 0.58, 1);
+
+  /* Timings */
+  --t-micro:   100ms;
+  --t-fast:    200ms;
+  --t-std:     320ms;
+  --t-modal:   380ms;
+  --t-count:   800ms;
+}
+
+/* ----------------------------------------------------------
+   2. RESET & BASE
+   ---------------------------------------------------------- */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: var(--font-stack);
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Conteneur app — mobile-first, centré sur desktop */
+.app-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--pad-container);
+  min-height: 100vh;
+}
+
+/* ----------------------------------------------------------
+   3. TYPOGRAPHIE
+   ---------------------------------------------------------- */
+.title-page {
+  font-family: var(--font-title);
+  font-size: 30px;
+  font-weight: 400;           /* Anton n'a qu'un poids, déjà très gras */
+  letter-spacing: 0.3px;
+  color: var(--text-main);
+}
+.title-card {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.label-section {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-meta);
+}
+.text-sub   { font-size: 12.5px; color: var(--text-sub); }
+.text-body  { font-size: 14px;   color: var(--text-main); }
+.text-meta  { font-size: 13px;   color: var(--text-meta); }
+.text-micro { font-size: 11px;   color: var(--text-micro); }
+
+/* ----------------------------------------------------------
+   4. CARD
+   ---------------------------------------------------------- */
+.card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  padding: var(--pad-card-v) var(--pad-card-h);
+  min-height: 90px;
+  transition: transform var(--t-micro) var(--ease-out-expo);
+}
+.card:active { transform: scale(0.97); }
+
+.card-title { font-size: 15px; font-weight: 600; color: var(--text-main); }
+.card-sub   { font-size: 12px; color: var(--text-sub); margin-top: 4px; }
+
+/* Dot statut en haut à droite */
+.card-dot {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.card-dot.ok     { background: var(--status-ok); }
+.card-dot.warn   { background: var(--status-warn); }
+.card-dot.urgent { background: var(--status-urgent); }
+
+/* Grille de cards (dashboard) */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-card);
+}
+
+/* ----------------------------------------------------------
+   5. BANNIÈRE ÉCHÉANCE (strip : échéance + km en cours)
+   Le km reste neutre/blanc tant que le forfait n'est PAS dépassé.
+   ---------------------------------------------------------- */
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+}
+.banner-label {
+  font-size: 11px;
+  color: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.banner-value {
+  font-family: var(--font-title);   /* gros chiffre d'impact → Anton */
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  margin-top: 4px;
+  line-height: 1;
+}
+/* Bloc km à droite — neutre = forfait respecté (bon signe) */
+.banner-km {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  text-align: right;
+  line-height: 1.5;
+}
+.banner-km b { color: var(--text-main); font-weight: 600; }
+/* Dépassement : reste NEUTRE (blanc) — on n'alarme pas le chauffeur,
+   un dépassement km n'est pas une mauvaise nouvelle, juste une info. */
+.banner-km.over b { color: var(--text-main); }
+
+/* ----------------------------------------------------------
+   6. INPUT
+   ---------------------------------------------------------- */
+.input {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-input);
+  padding: 16px 18px;
+  font-size: 16px; /* 16px = pas de zoom auto iOS */
+  font-family: var(--font-stack);
+  color: var(--text-main);
+  transition: border-color var(--t-fast) var(--ease-out-expo);
+}
+.input::placeholder { color: var(--placeholder); }
+.input:focus { outline: none; border-color: var(--accent); }
+
+/* ----------------------------------------------------------
+   7. BOUTONS
+   ---------------------------------------------------------- */
+.btn-primary {
+  width: 100%;
+  height: 56px;
+  background: var(--accent);
+  color: #000000;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--font-stack);
+  cursor: pointer;
+  transition: opacity var(--t-micro) var(--ease-out-expo),
+              transform var(--t-micro) var(--ease-out-expo);
+}
+.btn-primary:hover  { opacity: 0.88; }
+.btn-primary:active { opacity: 0.75; transform: scale(0.98); }
+
+.btn-secondary {
+  width: 100%;
+  height: 52px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-btn);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-stack);
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease-out-expo),
+              transform var(--t-micro) var(--ease-out-expo);
+}
+.btn-secondary:active { transform: scale(0.98); border-color: var(--accent); }
+
+/* ----------------------------------------------------------
+   8. BARRE DE NAVIGATION (fixe bas)
+   → INVISIBLE sur le dashboard / VISIBLE dans les rubriques
+   ---------------------------------------------------------- */
+.nav-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--bg-navbar);
+  border-top: 1px solid var(--border-card);
+  padding: 10px 0 24px; /* 24px = safe area iOS */
+  display: flex;
+  justify-content: space-around;
+  z-index: 50;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease-out-expo);
+}
+.nav-item svg { width: 22px; height: 22px; stroke: var(--text-sub); fill: none; }
+.nav-item.active { color: var(--accent); }
+.nav-item.active svg { stroke: var(--accent); }
+
+/* ----------------------------------------------------------
+   9. CARROUSEL VÉHICULES (dashboard uniquement)
+   Swipe entre le véhicule loué actuel et les anciens véhicules.
+   ---------------------------------------------------------- */
+.veh-carousel { position: relative; text-align: center; padding: 4px 0; }
+
+/* N° de contrat — bandeau discret au-dessus du véhicule */
+.veh-contract {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-meta);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 8px 0;
+  border-top: 1px solid var(--border-card);
+  border-bottom: 1px solid var(--border-card);
+  margin-bottom: 6px;
+}
+.veh-contract b { color: var(--text-sub); font-weight: 600; }
+
+.veh-carousel .car {
+  position: relative; display: block; width: 90%; margin: 0 auto;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.7));
+}
+/* Flèches de navigation gauche / droite */
+.veh-carousel .chev {
+  position: absolute; top: 46%; transform: translateY(-50%);
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-sub); font-size: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-card);
+  cursor: pointer;
+}
+.veh-carousel .chev.l { left: 2px; }
+.veh-carousel .chev.r { right: 2px; }
+
+/* Modèle + plaque + statut */
+.veh-carousel .veh-model { font-size: 19px; font-weight: 700; color: var(--text-main); }
+.veh-carousel .veh-plate { font-size: 12.5px; color: var(--text-sub); margin-top: 3px; letter-spacing: 0.5px; }
+
+/* Indicateurs de position (dots) */
+.veh-carousel .dots { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
+.veh-carousel .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); }
+.veh-carousel .dots i.on { background: var(--accent); width: 18px; border-radius: 3px; }
+
+/* ----------------------------------------------------------
+   10. MODAL / SHEET (remonte du bas)
+   ---------------------------------------------------------- */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-modal) var(--ease-out-expo);
+  z-index: 100;
+}
+.modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+.modal {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  background: var(--bg-card);
+  border-radius: 12px 12px 0 0;
+  border-top: 1px solid var(--border-strong);
+  padding: 24px var(--pad-container) 40px;
+  transform: translateY(100%);
+  transition: transform var(--t-modal) var(--ease-spring);
+  z-index: 101;
+}
+.modal.active { transform: translateY(0); }
+.modal-handle {
+  width: 40px; height: 4px;
+  background: var(--border-strong);
+  border-radius: 2px;
+  margin: 0 auto 20px;
+}
+
+/* ----------------------------------------------------------
+   11. BADGES DE STATUT (texte + couleur)
+   ---------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+.badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+.badge.ok     { color: var(--status-ok);     background: rgba(76, 175, 80, 0.12); }
+.badge.ok::before     { background: var(--status-ok); }
+/* Neutre : info factuelle non alarmante (ex. dépassement km) */
+.badge.neutral { color: var(--text-main); background: var(--bg-subtle); }
+.badge.neutral::before { background: var(--text-sub); }
+.badge.warn   { color: var(--status-warn);   background: rgba(255, 152, 0, 0.12); }
+.badge.warn::before   { background: var(--status-warn); }
+.badge.urgent { color: var(--status-urgent); background: rgba(244, 67, 54, 0.12); }
+.badge.urgent::before { background: var(--status-urgent); }
+
+/* ----------------------------------------------------------
+   12. SKELETON LOADING
+   ---------------------------------------------------------- */
+.skeleton {
+  background: var(--bg-subtle);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  color: transparent !important;
+}
+.skeleton::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent 0%,
+              rgba(255, 255, 255, 0.04) 50%, transparent 100%);
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ----------------------------------------------------------
+   13. TRANSITIONS DE PAGE (router)
+   ---------------------------------------------------------- */
+.page { display: none; }
+.page.active { display: block; }
+
+.page-enter { transform: translateX(100%); opacity: 0; }
+.page-enter-active {
+  transform: translateX(0); opacity: 1;
+  transition: transform var(--t-std) var(--ease-out-expo),
+              opacity var(--t-std) var(--ease-out-expo);
+}
+.page-exit-active {
+  transform: translateX(100%); opacity: 0;
+  transition: transform 280ms var(--ease-smooth),
+              opacity 280ms var(--ease-smooth);
+}
+
+/* ----------------------------------------------------------
+   14. HEADER DE RUBRIQUE (avec retour)
+   ---------------------------------------------------------- */
+.rubrique-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0 24px;
+}
+.btn-back {
+  width: 38px; height: 38px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: transform var(--t-micro) var(--ease-out-expo);
+}
+.btn-back:active { transform: scale(0.92); }
+.btn-back svg { width: 18px; height: 18px; stroke: var(--text-main); fill: none; }
+
+/* ----------------------------------------------------------
+   15. SECTIONS
+   ---------------------------------------------------------- */
+.section { margin-bottom: var(--gap-section); }
+.section-label { margin-bottom: 12px; }
+
+/* ----------------------------------------------------------
+   16. ACCESSIBILITÉ — respecte reduce-motion
+   ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ----------------------------------------------------------
+   17. RESPONSIVE
+   ---------------------------------------------------------- */
+@media (min-width: 481px) {
+  body { background: var(--bg-main); }
+  .app-container {
+    border-left: 1px solid var(--border-card);
+    border-right: 1px solid var(--border-card);
+  }
+}
+
+/* ----------------------------------------------------------
+   18. CADRE TÉLÉPHONE — responsive
+   Desktop : maquette "device". Mobile : vraie app plein écran.
+   ---------------------------------------------------------- */
+@media (max-width: 600px) {
+  body { padding: 0 !important; background: #000 !important; }
+  .phone { width: 100% !important; max-width: 100% !important;
+    border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; }
+  .screen { height: 100vh !important; height: 100dvh !important; max-height: none !important; border-radius: 0 !important; }
+  .notch { display: none !important; }
+}

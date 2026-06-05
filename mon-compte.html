@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flexla — Mon Compte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flexla-design-system.css">
+<style>
+body{ background:#0a0a0a; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px 16px; }
+
+/* Cadre téléphone */
+.phone{ background:#000; border:1px solid #1f1f1f; border-radius:42px; padding:14px;
+  box-shadow:0 30px 60px rgba(0,0,0,.55); width:412px; max-width:100%; }
+.screen{ position:relative; height:840px; max-height:calc(100vh - 80px);
+  border-radius:30px; overflow:hidden; background:#000; display:flex; flex-direction:column; }
+.notch{ width:120px; height:5px; background:#1c1c1c; border-radius:3px; margin:12px auto 2px; flex-shrink:0; }
+
+/* Zone scrollable */
+.content{ flex:1; overflow-y:auto; padding:26px 20px 96px; }
+
+/* Header */
+.header{ display:flex; align-items:center; gap:14px; margin-bottom:24px; }
+.back-btn{ width:36px; height:36px; flex-shrink:0; background:var(--bg-card);
+  border:1px solid var(--border-card); border-radius:var(--radius-input);
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  transition:transform var(--t-micro) var(--ease-out-expo); }
+.back-btn:active{ transform:scale(.92); }
+.back-btn svg{ width:17px; height:17px; stroke:var(--text-main); fill:none; }
+.header-title{ font-family:var(--font-title); font-size:26px; font-weight:400; letter-spacing:.3px; }
+
+/* Intro */
+.intro{ font-size:13px; color:var(--text-meta); line-height:1.5; margin-bottom:24px; }
+
+/* Liste documents */
+.doc-list{ display:flex; flex-direction:column; gap:10px; }
+.doc-card{ background:var(--bg-card); border:1px solid var(--border-card);
+  border-radius:var(--radius-card); padding:17px 18px;
+  display:flex; align-items:center; justify-content:space-between; cursor:pointer;
+  transition:border-color var(--t-micro), transform var(--t-micro) var(--ease-out-expo); }
+.doc-card:active{ border-color:var(--border-strong); transform:scale(.99); }
+.doc-title{ font-size:15px; font-weight:600; line-height:1.2; }
+.doc-sub{ font-size:12px; color:var(--text-sub); margin-top:3px; }
+.doc-right{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.doc-tag{ font-size:10px; font-weight:600; letter-spacing:.5px; color:var(--text-sub);
+  background:var(--bg-subtle); padding:3px 8px; border-radius:5px; }
+.chevron{ width:7px; height:11px; border-right:1.5px solid var(--text-meta);
+  border-top:1.5px solid var(--text-meta); transform:rotate(45deg); }
+
+/* Nav bar — ancrée dans le cadre */
+.navbar{ position:absolute; bottom:0; left:0; right:0; background:var(--bg-navbar);
+  border-top:1px solid var(--border-card); padding:10px 0 20px;
+  display:flex; justify-content:space-around; align-items:center; }
+.nav-item{ display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; padding:0 4px; }
+.nav-item svg{ width:21px; height:21px; stroke:var(--placeholder); fill:none; }
+.nav-item span{ font-size:9px; letter-spacing:.3px; color:var(--text-disabled); }
+.nav-item.active svg{ stroke:var(--accent); }
+.nav-item.active span{ color:var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="phone"><div class="screen">
+  <div class="notch"></div>
+
+  <div class="content">
+    <div class="header">
+      <div class="back-btn"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="header-title">Mon Compte</div>
+    </div>
+
+    <div class="intro">Vos documents personnels fournis à Flexla. Appuyez pour consulter.</div>
+
+    <div class="doc-list">
+      <div class="doc-card">
+        <div><div class="doc-title">Carte d'identité</div><div class="doc-sub">Recto / Verso</div></div>
+        <div class="doc-right"><span class="doc-tag">PDF</span><div class="chevron"></div></div>
+      </div>
+      <div class="doc-card">
+        <div><div class="doc-title">Permis de conduire</div><div class="doc-sub">Recto / Verso</div></div>
+        <div class="doc-right"><span class="doc-tag">PDF</span><div class="chevron"></div></div>
+      </div>
+      <div class="doc-card">
+        <div><div class="doc-title">Adresse du logement</div><div class="doc-sub">Justificatif de domicile</div></div>
+        <div class="doc-right"><span class="doc-tag">PDF</span><div class="chevron"></div></div>
+      </div>
+      <div class="doc-card">
+        <div><div class="doc-title">Adresse de facturation</div><div class="doc-sub">KBIS entreprise</div></div>
+        <div class="doc-right"><span class="doc-tag">PDF</span><div class="chevron"></div></div>
+      </div>
+      <div class="doc-card">
+        <div><div class="doc-title">Carte VTC</div><div class="doc-sub">Recto / Verso</div></div>
+        <div class="doc-right"><span class="doc-tag">PDF</span><div class="chevron"></div></div>
+      </div>
+      <div class="doc-card">
+        <div><div class="doc-title">Attestation de conduite</div><div class="doc-sub">Droits à la conduite</div></div>
+        <div class="doc-right"><span class="doc-tag">PDF</span><div class="chevron"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      <span>Accueil</span>
+    </div>
+    <div class="nav-item active">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span>Compte</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+      <span>Contrat</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Échéances</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span>Entretiens</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 2 2 2-2 2 2 3 2V4a2 2 0 0 0-2-2z"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="13" y2="13"/></svg>
+      <span>Factures</span>
+    </div>
+  </nav>
+
+</div></div>
+
+<script src="app.js"></script>
+<script>flexlaRequireAuth(); flexlaWireNav();</script>
+</body>
+</html>

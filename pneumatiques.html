@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flexla — Pneumatiques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flexla-design-system.css">
+<style>
+body{ background:#0a0a0a; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px 16px; }
+
+/* Cadre téléphone */
+.phone{ background:#000; border:1px solid #1f1f1f; border-radius:42px; padding:14px;
+  box-shadow:0 30px 60px rgba(0,0,0,.55); width:412px; max-width:100%; }
+.screen{ position:relative; height:840px; max-height:calc(100vh - 80px);
+  border-radius:30px; overflow:hidden; background:#000; display:flex; flex-direction:column; }
+.notch{ width:120px; height:5px; background:#1c1c1c; border-radius:3px; margin:12px auto 2px; flex-shrink:0; }
+.content{ flex:1; overflow-y:auto; padding:26px 20px 30px; }
+
+/* Header */
+.header{ display:flex; align-items:center; gap:14px; margin-bottom:8px; }
+.back-btn{ width:36px; height:36px; flex-shrink:0; background:var(--bg-card);
+  border:1px solid var(--border-card); border-radius:var(--radius-input);
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  transition:transform var(--t-micro) var(--ease-out-expo); }
+.back-btn:active{ transform:scale(.92); }
+.back-btn svg{ width:17px; height:17px; stroke:var(--text-main); fill:none; }
+.header-title{ font-family:var(--font-title); font-size:26px; font-weight:400; letter-spacing:.3px; }
+.intro{ font-size:13px; color:var(--text-meta); line-height:1.5; margin:14px 0 22px; }
+
+/* Labels de section */
+.section-label{ font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase;
+  color:var(--text-meta); margin-bottom:11px; }
+
+/* Carte infos véhicule (pré-remplie) */
+.info-card{ background:var(--bg-card); border:1px solid var(--border-card);
+  border-radius:var(--radius-card); padding:18px 16px; margin-bottom:24px; }
+.info-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px 8px; }
+.info-label{ font-size:11px; color:var(--text-meta); margin-bottom:3px; }
+.info-val{ font-size:14px; font-weight:600; }
+.info-val.accent{ font-family:var(--font-title); font-weight:400; font-size:18px; color:var(--accent); letter-spacing:.3px; }
+.divider{ height:1px; background:var(--border-card); margin:14px 0; }
+
+/* Zones photo */
+.photos{ margin-bottom:28px; }
+.pneu-group{ margin-bottom:14px; }
+.pneu-group-label{ font-size:11px; font-weight:600; letter-spacing:.8px; text-transform:uppercase;
+  color:var(--text-sub); margin-bottom:8px; }
+.photos-row{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.photo-zone{ background:var(--bg-tesla); border:1.5px dashed var(--border-strong);
+  border-radius:var(--radius-input); aspect-ratio:4/3; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:7px; cursor:pointer;
+  transition:border-color var(--t-micro), transform var(--t-micro) var(--ease-out-expo); }
+.photo-zone:active{ border-color:var(--accent); transform:scale(.97); }
+.photo-plus{ width:26px; height:26px; background:var(--bg-subtle); border-radius:7px;
+  display:flex; align-items:center; justify-content:center; }
+.photo-plus svg{ width:14px; height:14px; stroke:var(--text-sub); fill:none; }
+.photo-label{ font-size:11px; color:var(--text-sub); letter-spacing:.3px; }
+
+/* Signature (dessinable au doigt) */
+.signature{ margin-bottom:24px; }
+.sign-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:11px; }
+.sign-clear{ font-size:11px; font-weight:600; letter-spacing:.3px; color:var(--accent); cursor:pointer; }
+.sign-clear:active{ opacity:.6; }
+.sign-pad{ position:relative; background:var(--bg-tesla); border:1.5px dashed var(--border-strong);
+  border-radius:var(--radius-card); height:130px; overflow:hidden;
+  transition:border-color var(--t-micro); }
+.sign-pad canvas{ position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:crosshair; }
+.sign-hint{ position:absolute; left:0; right:0; top:50%; transform:translateY(-50%);
+  text-align:center; font-size:12px; color:var(--placeholder); pointer-events:none; }
+
+.btn-primary{ width:100%; }
+.note{ font-size:12px; color:var(--text-meta); text-align:center; margin-top:14px; line-height:1.5; }
+
+/* Étapes */
+.step{ display:none; }
+.step.active{ display:block; animation:stepIn var(--t-std) var(--ease-out-expo); }
+@keyframes stepIn{ from{opacity:0;transform:translateX(16px);} to{opacity:1;transform:translateX(0);} }
+</style>
+</head>
+<body>
+
+<div class="phone"><div class="screen">
+  <div class="notch"></div>
+
+  <div class="content">
+
+    <!-- ÉCRAN 1 — État des pneus -->
+    <div class="step active" id="step-view">
+      <div class="header">
+        <div class="back-btn" id="back-view" data-noback><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+        <div class="header-title">Pneumatiques</div>
+      </div>
+      <div class="intro">État actuel de vos pneumatiques. Faites une demande si un changement est nécessaire.</div>
+
+      <div class="section-label">État actuel</div>
+      <div class="info-card">
+        <div class="info-grid">
+          <div><div class="info-label">Véhicule</div><div class="info-val">Model 3 · AB-123-CD</div></div>
+          <div><div class="info-label">Kilométrage</div><div class="info-val accent">163 144 km</div></div>
+        </div>
+        <div class="divider"></div>
+        <div class="info-grid">
+          <div><div class="info-label">Taille avant</div><div class="info-val">205/55 R16</div></div>
+          <div><div class="info-label">Taille arrière</div><div class="info-val">205/55 R16</div></div>
+        </div>
+        <div class="divider"></div>
+        <div class="info-grid">
+          <div><div class="info-label">Dernier chgt avant</div><div class="info-val">145 200 km</div></div>
+          <div><div class="info-label">Dernier chgt arrière</div><div class="info-val">145 200 km</div></div>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="go-form">Demande de changement de pneumatique</button>
+      <div class="note">Vous serez guidé pour photographier les pneus et signer la demande.</div>
+    </div>
+
+    <!-- ÉCRAN 2 — Formulaire de demande -->
+    <div class="step" id="step-form">
+      <div class="header">
+        <div class="back-btn" id="back-form"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+        <div class="header-title">Changement</div>
+      </div>
+      <div class="intro">Photographiez chaque pneu et son témoin d'usure, puis signez pour envoyer la demande à Flexla.</div>
+
+      <div class="section-label">Photos · 4 pneus</div>
+      <div class="photos">
+        <div class="pneu-group">
+          <div class="pneu-group-label">Avant gauche</div>
+          <div class="photos-row">
+            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Pneu</span></div>
+            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Témoin d'usure</span></div>
+          </div>
+        </div>
+        <div class="pneu-group">
+          <div class="pneu-group-label">Avant droit</div>
+          <div class="photos-row">
+            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Pneu</span></div>
+            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Témoin d'usure</span></div>
+          </div>
+        </div>
+        <div class="pneu-group">
+          <div class="pneu-group-label">Arrière droit</div>
+          <div class="photos-row">
+            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Pneu</span></div>
+            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Témoin d'usure</span></div>
+          </div>
+        </div>
+        <div class="pneu-group">
+          <div class="pneu-group-label">Arrière gauche</div>
+          <div class="photos-row">
+            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Pneu</span></div>
+            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Témoin d'usure</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="signature">
+        <div class="sign-head">
+          <span class="section-label" style="margin-bottom:0">Signature du chauffeur</span>
+          <span class="sign-clear" id="sign-clear">Effacer</span>
+        </div>
+        <div class="sign-pad">
+          <canvas id="sign-canvas"></canvas>
+          <span class="sign-hint" id="sign-hint">Signez avec le doigt</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="send-pneus">Valider et envoyer</button>
+    </div>
+
+  </div>
+</div></div>
+
+<script src="app.js"></script>
+<script>
+  flexlaRequireAuth();
+(function(){
+  var sv=document.getElementById('step-view'), sf=document.getElementById('step-form');
+  var content=document.querySelector('.content');
+  function show(s){ sv.classList.remove('active'); sf.classList.remove('active'); s.classList.add('active'); content.scrollTop=0; }
+  document.getElementById('go-form').addEventListener('click',function(){ show(sf); setTimeout(initSign,50); });
+  document.getElementById('back-form').addEventListener('click',function(){ show(sv); });
+  document.getElementById('back-view').addEventListener('click',function(){ location.href='suivi-vehicule.html'; });
+
+  /* ── Signature dessinable (doigt + souris) ── */
+  var canvas=document.getElementById('sign-canvas');
+  var ctx=canvas.getContext('2d');
+  var hint=document.getElementById('sign-hint');
+  var drawing=false, sized=false, drawn=false;
+
+  function initSign(){
+    if(sized) return;                       // dimensionner une fois le canvas visible
+    var r=canvas.getBoundingClientRect();
+    if(!r.width) return;
+    var dpr=window.devicePixelRatio||1;
+    canvas.width=r.width*dpr; canvas.height=r.height*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#fff';
+    sized=true;
+  }
+  function pos(e){ var r=canvas.getBoundingClientRect(); var t=e.touches?e.touches[0]:e; return {x:t.clientX-r.left, y:t.clientY-r.top}; }
+  function start(e){ initSign(); drawing=true; drawn=true; hint.style.display='none'; var p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); e.preventDefault(); }
+  function move(e){ if(!drawing) return; var p=pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); e.preventDefault(); }
+  function end(){ drawing=false; }
+
+  canvas.addEventListener('mousedown',start);
+  canvas.addEventListener('mousemove',move);
+  window.addEventListener('mouseup',end);
+  canvas.addEventListener('touchstart',start,{passive:false});
+  canvas.addEventListener('touchmove',move,{passive:false});
+  canvas.addEventListener('touchend',end);
+
+  document.getElementById('sign-clear').addEventListener('click',function(){
+    ctx.clearRect(0,0,canvas.width,canvas.height); hint.style.display=''; drawn=false;
+  });
+
+  /* ── Envoi de la demande par mail ── */
+  document.getElementById('send-pneus').addEventListener('click',function(){
+    if(!drawn){ alert("Merci de signer la demande avant de l'envoyer."); return; }
+    flexlaWithSending(this,"Envoi…",function(){
+      return flexlaSendMail("Demande de changement de pneumatiques", {
+        "Type": "Demande de changement de pneumatiques",
+        "Véhicule": "Model 3 · AB-123-CD",
+        "Kilométrage": "163 144 km",
+        "Taille avant": "205/55 R16",
+        "Taille arrière": "205/55 R16",
+        "Signature": "Signée par le chauffeur",
+        "Note": "Photos des pneus à récupérer (upload réel à venir)."
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

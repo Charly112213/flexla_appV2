@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flexla — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flexla-design-system.css">
+<style>
+/* ===== Styles propres à la VITRINE (pas dans le DS de prod) ===== */
+body { background: var(--bg-main); }
+.ds-wrap { max-width: 1100px; margin: 0 auto; padding: 60px 32px 120px; }
+
+.ds-hero { margin-bottom: 80px; }
+.ds-hero .kicker {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--accent); margin-bottom: 16px;
+}
+.ds-hero h1 {
+  font-family: var(--font-logo); font-weight: 900;
+  font-size: 52px; letter-spacing: -1.5px; line-height: 1;
+}
+.ds-hero h1 span { color: var(--accent); }
+.ds-hero p { color: var(--text-sub); font-size: 15px; margin-top: 18px; max-width: 560px; }
+.ds-hero .meta { margin-top: 24px; font-size: 12px; color: var(--text-meta); }
+
+.ds-nav {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin: 40px 0 0; padding-top: 32px;
+  border-top: 1px solid var(--border-card);
+}
+.ds-nav a {
+  font-size: 12px; color: var(--text-sub); text-decoration: none;
+  padding: 7px 14px; border: 1px solid var(--border-card);
+  border-radius: 100px; transition: all .2s var(--ease-out-expo);
+}
+.ds-nav a:hover { color: var(--accent); border-color: var(--accent); }
+
+.ds-section { margin-bottom: 80px; scroll-margin-top: 40px; }
+.ds-section > h2 {
+  font-size: 13px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--accent);
+  padding-bottom: 16px; margin-bottom: 32px;
+  border-bottom: 1px solid var(--border-card);
+}
+.ds-section > h2 .num { color: var(--text-meta); margin-right: 12px; }
+.ds-sub { font-size: 17px; font-weight: 700; margin: 0 0 6px; }
+.ds-desc { font-size: 13px; color: var(--text-sub); margin-bottom: 20px; max-width: 600px; }
+
+/* Bloc démo : rendu réel + code côte à côte */
+.ds-demo {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  border: 1px solid var(--border-card); border-radius: 16px;
+  overflow: hidden; margin-bottom: 32px;
+}
+.ds-render {
+  padding: 36px; display: flex; align-items: center; justify-content: center;
+  background: var(--bg-main); border-right: 1px solid var(--border-card);
+  min-height: 140px;
+}
+.ds-code {
+  background: #0A0A0A; padding: 24px; overflow-x: auto;
+}
+.ds-code pre { margin: 0; }
+.ds-code code {
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12px; line-height: 1.7; color: #C8C8C8; white-space: pre;
+}
+.ds-code .tag  { color: #CBFF1E; }
+.ds-code .attr { color: #7FB3FF; }
+.ds-code .str  { color: #E0A86B; }
+.ds-code .com  { color: #555; }
+@media (max-width: 760px) {
+  .ds-demo { grid-template-columns: 1fr; }
+  .ds-render { border-right: none; border-bottom: 1px solid var(--border-card); }
+}
+
+/* Swatches couleurs */
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.swatch { border: 1px solid var(--border-card); border-radius: 12px; overflow: hidden; }
+.swatch .chip { height: 70px; }
+.swatch .info { padding: 12px 14px; }
+.swatch .name { font-size: 13px; font-weight: 600; }
+.swatch .hex  { font-size: 11px; color: var(--text-sub); font-family: monospace; margin-top: 3px; }
+.swatch .var  { font-size: 10px; color: var(--text-meta); font-family: monospace; margin-top: 2px; }
+
+/* Tableau tokens */
+.ds-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ds-table th {
+  text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text-meta); padding: 10px 14px; border-bottom: 1px solid var(--border-strong);
+}
+.ds-table td { padding: 11px 14px; border-bottom: 1px solid var(--border-card); }
+.ds-table td.var { font-family: monospace; color: var(--accent); font-size: 12px; }
+.ds-table td.val { font-family: monospace; color: var(--text-sub); font-size: 12px; }
+
+/* Echelle typo */
+.type-row { padding: 16px 0; border-bottom: 1px solid var(--border-card); }
+.type-row .specs { font-size: 11px; color: var(--text-meta); font-family: monospace; margin-top: 6px; }
+
+/* Règles */
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rule {
+  border: 1px solid var(--border-card); border-radius: 12px; padding: 18px 20px;
+  font-size: 13px; color: var(--text-body); display: flex; gap: 12px; align-items: flex-start;
+}
+.rule .mk { font-weight: 700; flex-shrink: 0; }
+.rule.yes .mk { color: var(--status-ok); }
+.rule.no  .mk { color: var(--status-urgent); }
+@media (max-width: 760px) { .rules { grid-template-columns: 1fr; } }
+
+/* Priorités rubriques */
+.prio-list { display: flex; flex-direction: column; gap: 10px; }
+.prio {
+  display: flex; align-items: center; gap: 16px;
+  border: 1px solid var(--border-card); border-radius: 12px; padding: 16px 20px;
+  background: var(--bg-card);
+}
+.prio .rank {
+  width: 30px; height: 30px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; font-size: 14px; font-weight: 700;
+  background: var(--bg-subtle); color: var(--text-sub);
+}
+.prio.p1 .rank, .prio.p2 .rank, .prio.p3 .rank { background: var(--accent); color: #000; }
+.prio.low .rank { background: var(--status-warn); color: #000; }
+.prio.low { border-color: rgba(255,152,0,.25); }
+.prio .flag.np { color: var(--status-warn); background: rgba(255,152,0,.12); }
+.prio .body { flex: 1; }
+.prio .name { font-size: 15px; font-weight: 700; }
+.prio .why  { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
+.prio .flag { font-family: monospace; font-size: 11px; padding: 4px 9px; border-radius: 6px; }
+.prio .flag.on  { color: var(--status-ok);     background: rgba(76,175,80,.12); }
+.prio .flag.off { color: var(--status-warn);   background: rgba(255,152,0,.12); }
+
+/* Mini phone preview */
+.phone {
+  width: 300px; background: var(--bg-main);
+  border: 1px solid var(--border-strong); border-radius: 28px;
+  padding: 20px 16px; margin: 0 auto;
+}
+</style>
+</head>
+<body>
+<div class="ds-wrap">
+
+  <!-- ===== HERO ===== -->
+  <header class="ds-hero">
+    <div class="kicker">Design System</div>
+    <h1>Flexla<span>.</span></h1>
+    <p>Référentiel unique des composants, tokens et règles de l'application web —
+       Espace Chauffeur VTC. Chaque élément ci-dessous est rendu réellement, avec
+       son code prêt à copier. Le CSS source est <code>flexla-design-system.css</code>.</p>
+    <div class="meta">Version 1.0 · Juin 2026 · Mobile-first · Dark theme · Accent #CBFF1E (validé direction — ne pas modifier)</div>
+    <nav class="ds-nav">
+      <a href="#tokens">Couleurs</a>
+      <a href="#typo">Typographie</a>
+      <a href="#spacing">Espacements</a>
+      <a href="#cards">Cards</a>
+      <a href="#banner">Bannière</a>
+      <a href="#forms">Inputs</a>
+      <a href="#buttons">Boutons</a>
+      <a href="#badges">Statuts</a>
+      <a href="#nav">Navigation</a>
+      <a href="#vehicles">Véhicules</a>
+      <a href="#skeleton">Skeleton</a>
+      <a href="#rules">Règles</a>
+      <a href="#toggles">Feature Toggles</a>
+      <a href="#prio">Priorités rubriques</a>
+    </nav>
+  </header>
+
+  <!-- ===== COULEURS ===== -->
+  <section class="ds-section" id="tokens">
+    <h2><span class="num">01</span>Couleurs</h2>
+    <p class="ds-desc">Toutes les couleurs sont des variables CSS. Les statuts servent
+       UNIQUEMENT à signaler un état — jamais en décoration.</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="chip" style="background:#000"></div><div class="info"><div class="name">Fond principal</div><div class="hex">#000000</div><div class="var">--bg-main</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#111"></div><div class="info"><div class="name">Fond cards</div><div class="hex">#111111</div><div class="var">--bg-card</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#1A1A1A"></div><div class="info"><div class="name">Fond subtil</div><div class="hex">#1A1A1A</div><div class="var">--bg-subtle</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#CBFF1E"></div><div class="info"><div class="name">Accent</div><div class="hex">#CBFF1E</div><div class="var">--accent</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#FFF"></div><div class="info"><div class="name">Texte principal</div><div class="hex">#FFFFFF</div><div class="var">--text-main</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#555"></div><div class="info"><div class="name">Sous-texte</div><div class="hex">#555555</div><div class="var">--text-sub</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#4CAF50"></div><div class="info"><div class="name">Statut OK</div><div class="hex">#4CAF50</div><div class="var">--status-ok</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#FF9800"></div><div class="info"><div class="name">Statut Attention</div><div class="hex">#FF9800</div><div class="var">--status-warn</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#F44336"></div><div class="info"><div class="name">Statut Urgent</div><div class="hex">#F44336</div><div class="var">--status-urgent</div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== TYPOGRAPHIE ===== -->
+  <section class="ds-section" id="typo">
+    <h2><span class="num">02</span>Typographie</h2>
+    <p class="ds-desc">Charte Flexla : <strong>Anton</strong> pour les titres et les gros chiffres d'impact (police d'affiche, 1 seul poids très gras),
+       <strong>Montserrat</strong> pour le logo (Black 900) et tout le corps de texte (lisible en petit). Chargées via Google Fonts.</p>
+    <div class="type-row"><div class="title-page">Titre de page</div><div class="specs">.title-page · Anton · 30px / letter-spacing 0.3px</div></div>
+    <div class="type-row"><div class="title-card">Titre de card</div><div class="specs">.title-card · 15px / 700</div></div>
+    <div class="type-row"><div class="label-section">Label de section</div><div class="specs">.label-section · 11px / 600 / uppercase / spacing 1px / #444</div></div>
+    <div class="type-row"><div class="text-body">Corps de texte standard</div><div class="specs">.text-body · 14px / #FFF</div></div>
+    <div class="type-row"><div class="text-sub">Sous-texte secondaire</div><div class="specs">.text-sub · 12.5px / #555</div></div>
+    <div class="type-row"><div class="text-meta">Date / méta</div><div class="specs">.text-meta · 13px / #444</div></div>
+  </section>
+
+  <!-- ===== ESPACEMENTS ===== -->
+  <section class="ds-section" id="spacing">
+    <h2><span class="num">03</span>Espacements & Radius</h2>
+    <table class="ds-table">
+      <tr><th>Token</th><th>Variable</th><th>Valeur</th></tr>
+      <tr><td>Padding container</td><td class="var">--pad-container</td><td class="val">24px</td></tr>
+      <tr><td>Gap entre sections</td><td class="var">--gap-section</td><td class="val">30px</td></tr>
+      <tr><td>Gap entre cards</td><td class="var">--gap-card</td><td class="val">12px</td></tr>
+      <tr><td>Padding card</td><td class="var">--pad-card-v / -h</td><td class="val">20px / 16px</td></tr>
+      <tr><td>Radius card</td><td class="var">--radius-card</td><td class="val">8px</td></tr>
+      <tr><td>Radius input</td><td class="var">--radius-input</td><td class="val">8px</td></tr>
+      <tr><td>Radius bannière</td><td class="var">--radius-banner</td><td class="val">8px</td></tr>
+      <tr><td>Max-width conteneur</td><td class="var">--max-width</td><td class="val">400px</td></tr>
+    </table>
+  </section>
+
+  <!-- ===== CARDS ===== -->
+  <section class="ds-section" id="cards">
+    <h2><span class="num">04</span>Card</h2>
+    <div class="ds-sub">Card standard avec dot de statut</div>
+    <p class="ds-desc">Bloc de base du dashboard. Le dot en haut à droite signale l'état (optionnel).</p>
+    <div class="ds-demo">
+      <div class="ds-render">
+        <div class="card" style="width:200px">
+          <div class="card-dot ok"></div>
+          <div class="card-title">Mon Contrat</div>
+          <div class="card-sub">5 documents</div>
+        </div>
+      </div>
+      <div class="ds-code"><pre><code><span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"card"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"card-dot ok"</span><span class="tag">&gt;&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"card-title"</span><span class="tag">&gt;</span>Mon Contrat<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"card-sub"</span><span class="tag">&gt;</span>5 documents<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+<span class="com">// dots : .ok / .warn / .urgent</span></code></pre></div>
+    </div>
+    <div class="ds-sub">Grille de cards (dashboard)</div>
+    <p class="ds-desc">2 colonnes, gap 12px. S'étend verticalement selon le nombre de rubriques.</p>
+    <div class="ds-demo">
+      <div class="ds-render">
+        <div class="card-grid" style="width:280px">
+          <div class="card"><div class="card-title">Mon Compte</div><div class="card-sub">Documents</div></div>
+          <div class="card"><div class="card-title">Mon Contrat</div><div class="card-sub">5 PDF</div></div>
+          <div class="card"><div class="card-dot warn"></div><div class="card-title">Échéance</div><div class="card-sub">Dans 4 jours</div></div>
+          <div class="card"><div class="card-title">Véhicule</div><div class="card-sub">Suivi</div></div>
+        </div>
+      </div>
+      <div class="ds-code"><pre><code><span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"card-grid"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"card"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"card"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span></code></pre></div>
+    </div>
+  </section>
+
+  <!-- ===== BANNIÈRE ÉCHÉANCE ===== -->
+  <section class="ds-section" id="banner">
+    <h2><span class="num">05</span>Bannière échéance</h2>
+    <p class="ds-desc">Strip à deux blocs : prochaine échéance (valeur accent) à gauche, km en cours à droite.
+       Le km reste <strong>blanc/neutre</strong>, forfait respecté comme dépassé — un dépassement est une info factuelle, pas une alerte. On n'alarme jamais le chauffeur sur ses km.</p>
+    <div class="ds-demo">
+      <div class="ds-render">
+        <div class="banner" style="width:280px">
+          <div>
+            <div class="banner-label">Prochaine échéance</div>
+            <div class="banner-value">312 €</div>
+          </div>
+          <div class="banner-km"><div class="banner-label">km en cours</div><b>2 700</b> km<br>Service — 15 juil.</div>
+        </div>
+      </div>
+      <div class="ds-code"><pre><code><span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"banner"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"banner-label"</span><span class="tag">&gt;</span>Prochaine échéance<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"banner-value"</span><span class="tag">&gt;</span>312 €<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"banner-km"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"banner-label"</span><span class="tag">&gt;</span>km en cours<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;b&gt;</span>2 700<span class="tag">&lt;/b&gt;</span> km
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+<span class="com">// dépassement : &lt;div class="banner-km over"&gt; → reste neutre (blanc)</span></code></pre></div>
+    </div>
+  </section>
+
+  <!-- ===== INPUTS ===== -->
+  <section class="ds-section" id="forms">
+    <h2><span class="num">06</span>Champs de saisie</h2>
+    <p class="ds-desc">Font-size 16px obligatoire pour empêcher le zoom auto iOS. Bordure accent au focus.</p>
+    <div class="ds-demo">
+      <div class="ds-render">
+        <div style="width:280px;display:flex;flex-direction:column;gap:12px">
+          <input class="input" placeholder="Adresse e-mail">
+          <input class="input" type="password" placeholder="Clé reçue par mail">
+        </div>
+      </div>
+      <div class="ds-code"><pre><code><span class="tag">&lt;input</span> <span class="attr">class</span>=<span class="str">"input"</span>
+  <span class="attr">placeholder</span>=<span class="str">"Adresse e-mail"</span><span class="tag">&gt;</span></code></pre></div>
+    </div>
+  </section>
+
+  <!-- ===== BOUTONS ===== -->
+  <section class="ds-section" id="buttons">
+    <h2><span class="num">07</span>Boutons</h2>
+    <div class="ds-demo">
+      <div class="ds-render">
+        <div style="width:280px;display:flex;flex-direction:column;gap:12px">
+          <button class="btn-primary">Se connecter</button>
+          <button class="btn-secondary">Télécharger le PDF</button>
+        </div>
+      </div>
+      <div class="ds-code"><pre><code><span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">"btn-primary"</span><span class="tag">&gt;</span>
+  Se connecter
+<span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">"btn-secondary"</span><span class="tag">&gt;</span>
+  Télécharger le PDF
+<span class="tag">&lt;/button&gt;</span></code></pre></div>
+    </div>
+  </section>
+
+  <!-- ===== BADGES STATUT ===== -->
+  <section class="ds-section" id="badges">
+    <h2><span class="num">08</span>Badges de statut</h2>
+    <p class="ds-desc">Pour les états contextuels. Le <strong>dépassement km est neutre</strong> (info factuelle, pas une alerte) —
+       l'orange reste réservé aux vraies attentions, le rouge aux urgences.</p>
+    <div class="ds-demo">
+      <div class="ds-render">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <span class="badge ok">Dans le forfait</span>
+          <span class="badge neutral">Dépassement 1870 km</span>
+          <span class="badge urgent">CT à faire</span>
+        </div>
+      </div>
+      <div class="ds-code"><pre><code><span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="str">"badge ok"</span><span class="tag">&gt;</span>Dans le forfait<span class="tag">&lt;/span&gt;</span>
+<span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="str">"badge neutral"</span><span class="tag">&gt;</span>Dépassement<span class="tag">&lt;/span&gt;</span>
+<span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="str">"badge urgent"</span><span class="tag">&gt;</span>CT à faire<span class="tag">&lt;/span&gt;</span></code></pre></div>
+    </div>
+  </section>
+
+  <!-- ===== NAVIGATION ===== -->
+  <section class="ds-section" id="nav">
+    <h2><span class="num">09</span>Barre de navigation</h2>
+    <p class="ds-desc">Fixe en bas, safe-area iOS. <strong>Invisible sur le dashboard, visible dans les rubriques.</strong></p>
+    <div class="ds-demo">
+      <div class="ds-render">
+        <div style="width:280px;position:relative">
+          <div class="nav-bar" style="position:relative;border-radius:14px;border:1px solid var(--border-card);padding:10px 0">
+            <div class="nav-item active"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Accueil</div>
+            <div class="nav-item"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0112 0v1"/></svg>Compte</div>
+            <div class="nav-item"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>Contrat</div>
+            <div class="nav-item"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Échéances</div>
+          </div>
+        </div>
+      </div>
+      <div class="ds-code"><pre><code><span class="tag">&lt;nav</span> <span class="attr">class</span>=<span class="str">"nav-bar"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"nav-item active"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;svg&gt;</span>…<span class="tag">&lt;/svg&gt;</span>Accueil
+  <span class="tag">&lt;/div&gt;</span>
+  …
+<span class="tag">&lt;/nav&gt;</span></code></pre></div>
+    </div>
+  </section>
+
+  <!-- ===== CARROUSEL VÉHICULES ===== -->
+  <section class="ds-section" id="vehicles">
+    <h2><span class="num">10</span>Carrousel véhicules</h2>
+    <p class="ds-desc">Signature visuelle du dashboard. Le chauffeur <strong>swipe entre son véhicule loué actuel et ses anciens véhicules loués</strong> (flèches ‹ › + dots de position). Le <strong>n° de contrat</strong> est rappelé au-dessus du véhicule. Drop-shadow simple, sans halo. Image issue du configurateur officiel Tesla.</p>
+    <div class="ds-demo">
+      <div class="ds-render">
+        <div class="veh-carousel" style="width:280px">
+          <div class="veh-contract">Contrat n° <b>FLX-2026-0142</b></div>
+          <div class="chev l">‹</div>
+          <img class="car" alt="Tesla Model 3"
+               src="https://static-assets.tesla.com/configurator/compositor?context=design_studio_2&options=$MT367,$PPSW,$W38C,$IBB4&view=STUD_3QTR&model=m3&size=1400&bkba_opt=1&crop=0,0,0,0&overlay=0&">
+          <div class="chev r">›</div>
+          <div class="veh-model">Model 3</div>
+          <div class="veh-plate">AB-123-CD · En ligne</div>
+          <div class="dots"><i class="on"></i><i></i></div>
+        </div>
+      </div>
+      <div class="ds-code"><pre><code><span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"veh-carousel"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"veh-contract"</span><span class="tag">&gt;</span>Contrat n° <span class="tag">&lt;b&gt;</span>FLX-2026-0142<span class="tag">&lt;/b&gt;&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"chev l"</span><span class="tag">&gt;</span>‹<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">class</span>=<span class="str">"car"</span> <span class="attr">src</span>=<span class="str">"…configurator…"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"chev r"</span><span class="tag">&gt;</span>›<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"veh-model"</span><span class="tag">&gt;</span>Model 3<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"veh-plate"</span><span class="tag">&gt;</span>AB-123-CD<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"dots"</span><span class="tag">&gt;&lt;i</span> <span class="attr">class</span>=<span class="str">"on"</span><span class="tag">&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+<span class="com">// 1 slide = 1 véhicule (actuel + anciens loués)</span></code></pre></div>
+    </div>
+  </section>
+
+  <!-- ===== SKELETON ===== -->
+  <section class="ds-section" id="skeleton">
+    <h2><span class="num">11</span>Skeleton loading</h2>
+    <p class="ds-desc">Affiché pendant le fetch Airtable, remplacé par les vraies données avec un fondu. Anime uniquement transform (60 FPS).</p>
+    <div class="ds-demo">
+      <div class="ds-render">
+        <div style="width:280px;display:flex;flex-direction:column;gap:10px">
+          <div class="skeleton" style="height:18px;width:60%">x</div>
+          <div class="skeleton" style="height:34px;width:40%">x</div>
+          <div class="skeleton" style="height:14px;width:80%">x</div>
+        </div>
+      </div>
+      <div class="ds-code"><pre><code><span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"skeleton"</span> <span class="attr">data-skeleton</span><span class="tag">&gt;&lt;/div&gt;</span>
+<span class="com">// JS retire .skeleton quand la donnée arrive</span></code></pre></div>
+    </div>
+  </section>
+
+  <!-- ===== RÈGLES ===== -->
+  <section class="ds-section" id="rules">
+    <h2><span class="num">12</span>Règles d'usage</h2>
+    <div class="rules">
+      <div class="rule yes"><span class="mk">✓</span><div>Accent #CBFF1E réservé : barre, valeurs clés, éléments actifs — jamais en remplissage.</div></div>
+      <div class="rule no"><span class="mk">✕</span><div>Jamais d'emojis dans l'interface.</div></div>
+      <div class="rule yes"><span class="mk">✓</span><div>Statuts signalés par couleur UNIQUEMENT (ok / warn / urgent).</div></div>
+      <div class="rule no"><span class="mk">✕</span><div>Fonds autres que #000 / #111 / #1A1A1A interdits.</div></div>
+      <div class="rule yes"><span class="mk">✓</span><div>Animer uniquement transform et opacity → 60 FPS garanti.</div></div>
+      <div class="rule no"><span class="mk">✕</span><div>Pas de linear, pas de durée &gt; 500ms (sauf comptage chiffres).</div></div>
+      <div class="rule yes"><span class="mk">✓</span><div>Max-width conteneur 400px, centré. Navigation au pouce.</div></div>
+      <div class="rule no"><span class="mk">✕</span><div>Ne jamais animer width / height / top / left (reflow).</div></div>
+      <div class="rule yes"><span class="mk">✓</span><div>Km toujours en blanc/neutre, forfait respecté OU dépassé — un dépassement est une info, pas une mauvaise nouvelle.</div></div>
+      <div class="rule no"><span class="mk">✕</span><div>Jamais d'orange sur le dépassement km. L'orange/rouge reste pour les vraies attentions (CT, document manquant).</div></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURE TOGGLES ===== -->
+  <section class="ds-section" id="toggles">
+    <h2><span class="num">13</span>Feature Toggles</h2>
+    <p class="ds-desc">Interrupteurs on/off pour activer une rubrique sans toucher au code ni redéployer.
+       <strong>Seules les 3 premières rubriques sont actives (<code>true</code>) — toutes les autres restent EN ATTENTE (<code>false</code>)</strong>
+       et n'apparaissent pas dans le dashboard tant que la direction ne les a pas validées.</p>
+    <div class="ds-demo">
+      <div class="ds-render">
+        <div class="phone">
+          <div class="card-grid">
+            <div class="card"><div class="card-title">Mon Compte</div></div>
+            <div class="card"><div class="card-title">Mon Contrat</div></div>
+            <div class="card"><div class="card-title">Échéance</div></div>
+            <div class="card" style="opacity:.25;border-style:dashed"><div class="card-title">Véhicule</div><div class="card-sub">en attente</div></div>
+            <div class="card" style="opacity:.25;border-style:dashed"><div class="card-title">Factures</div><div class="card-sub">en attente</div></div>
+            <div class="card" style="opacity:.25;border-style:dashed"><div class="card-title">Sinistre</div><div class="card-sub">en attente</div></div>
+            <div class="card" style="opacity:.25;border-style:dashed"><div class="card-title">Contacter</div><div class="card-sub">en attente</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ds-code"><pre><code><span class="com">// features.js — source unique</span>
+<span class="tag">const</span> FEATURES = {
+  monCompte:         <span class="attr">true</span>,  <span class="com">// visible</span>
+  monContrat:        <span class="attr">true</span>,  <span class="com">// visible</span>
+  prochaineEcheance: <span class="attr">true</span>,  <span class="com">// visible</span>
+  suiviVehicule:     <span class="attr">false</span>, <span class="com">// en attente</span>
+  mesFactures:       <span class="attr">false</span>, <span class="com">// en attente</span>
+  sinistreAssist:    <span class="attr">false</span>, <span class="com">// en attente</span>
+  contacterFlexla:   <span class="attr">false</span>, <span class="com">// en attente</span>
+};
+
+<span class="com">// Au rendu : on n'affiche que les rubriques à true</span>
+<span class="tag">if</span> (FEATURES.suiviVehicule) {
+  renderCard(<span class="str">'vehicule'</span>);
+}</code></pre></div>
+    </div>
+  </section>
+
+  <!-- ===== PRIORITÉS RUBRIQUES ===== -->
+  <section class="ds-section" id="prio">
+    <h2><span class="num">14</span>Priorités des rubriques</h2>
+    <p class="ds-desc">Ordre d'affichage dans le dashboard = ordre de développement.
+       Seuls les <strong>3 premiers rangs (vert)</strong> sont prioritaires (priorité direction).
+       Les suivants (orange) sont marqués <strong>« en attente »</strong> → développés plus tard.</p>
+    <div class="prio-list">
+      <div class="prio p1"><div class="rank">1</div><div class="body"><div class="name">Mon Compte</div><div class="why">Priorité direction · documents perso (identité, permis, carte VTC…)</div></div><span class="flag on">prioritaire</span></div>
+      <div class="prio p2"><div class="rank">2</div><div class="body"><div class="name">Mon Contrat</div><div class="why">Priorité direction · contrat location, CGV, assurances, état des lieux</div></div><span class="flag on">prioritaire</span></div>
+      <div class="prio p3"><div class="rank">3</div><div class="body"><div class="name">Ma Prochaine Échéance</div><div class="why">Flux n°1 qui supprime le plus d'appels (cœur de valeur)</div></div><span class="flag on">prioritaire</span></div>
+      <div class="prio low"><div class="rank">4</div><div class="body"><div class="name">Suivi de mon véhicule</div><div class="why">Pneus, services, CT, suivi photo, contraventions, remboursements</div></div><span class="flag np">en attente</span></div>
+      <div class="prio low"><div class="rank">5</div><div class="body"><div class="name">Mes Factures</div><div class="why">Historique — envoi direct comptable</div></div><span class="flag np">en attente</span></div>
+      <div class="prio low"><div class="rank">6</div><div class="body"><div class="name">Sinistre &amp; Assistance</div><div class="why">En attente de validation Marc</div></div><span class="flag np">en attente</span></div>
+      <div class="prio low"><div class="rank">7</div><div class="body"><div class="name">Contacter Flexla</div><div class="why">Bonus · formulaire à thèmes → mail équipe</div></div><span class="flag np">en attente</span></div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

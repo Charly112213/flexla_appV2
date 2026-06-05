@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flexla — Connexion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flexla-design-system.css">
+<style>
+body{ background:#0a0a0a; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px 16px; }
+
+/* Cadre téléphone */
+.phone{ background:#000; border:1px solid #1f1f1f; border-radius:42px; padding:14px;
+  box-shadow:0 30px 60px rgba(0,0,0,.55); width:412px; max-width:100%; }
+.screen{ position:relative; height:840px; max-height:calc(100vh - 80px);
+  border-radius:30px; overflow:hidden; background:#000; display:flex; flex-direction:column; }
+.notch{ width:120px; height:5px; background:#1c1c1c; border-radius:3px; margin:12px auto 2px; flex-shrink:0; }
+
+/* Contenu centré */
+.content{ flex:1; display:flex; align-items:center; justify-content:center; padding:24px var(--pad-container); overflow-y:auto; }
+.container{ width:100%; display:flex; flex-direction:column; gap:42px; }
+
+/* Logo */
+.logo-block{ text-align:center; }
+.logo-block img{ width:180px; height:auto; mix-blend-mode:screen; }
+.tagline{ margin-top:10px; font-size:13px; color:var(--text-meta); letter-spacing:.3px; }
+
+/* Formulaire */
+.form{ display:flex; flex-direction:column; gap:16px; }
+.field-wrap{ display:flex; flex-direction:column; gap:8px; }
+.field-label{ font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--text-sub); }
+.btn-primary{ margin-top:6px; }
+.err{ font-size:12px; color:var(--status-urgent); min-height:14px; }
+
+.footer-link{ text-align:center; font-size:13px; color:var(--text-meta); }
+.footer-link a{ color:var(--accent); font-weight:600; text-decoration:none; }
+.copyright{ text-align:center; font-size:11px; color:var(--text-micro); letter-spacing:.5px; }
+</style>
+</head>
+<body>
+
+<div class="phone"><div class="screen">
+  <div class="notch"></div>
+
+  <div class="content">
+    <div class="container">
+
+      <div class="logo-block">
+        <img src="assets/logos/logo1.png" alt="Flexla">
+        <div class="tagline">Votre espace chauffeur</div>
+      </div>
+
+      <form class="form" id="login-form" novalidate>
+        <div class="field-wrap">
+          <div class="field-label">Email</div>
+          <input class="input" type="email" id="email" placeholder="votre@email.com" autocomplete="email" required>
+        </div>
+        <div class="field-wrap">
+          <div class="field-label">Téléphone</div>
+          <input class="input" type="tel" id="phone" placeholder="06 12 34 56 78" autocomplete="tel" required>
+        </div>
+        <div class="err" id="err"></div>
+        <button class="btn-primary" type="submit">Se connecter</button>
+        <div class="footer-link">Un souci ? <a href="mailto:lacomm@goflexla.com">Contactez Flexla</a></div>
+      </form>
+
+      <div class="copyright">FLEXLA © 2026</div>
+
+    </div>
+  </div>
+
+</div></div>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  var form=document.getElementById('login-form');
+  var email=document.getElementById('email'), phone=document.getElementById('phone'), err=document.getElementById('err');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=email.value.trim(), ph=phone.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ err.textContent="Entrez une adresse e-mail valide."; email.focus(); return; }
+    if(ph.replace(/\D/g,'').length<8){ err.textContent="Entrez un numéro de téléphone valide."; phone.focus(); return; }
+    err.textContent="";
+    flexlaSaveIdentity(em, ph);
+    document.body.style.opacity="0";
+    setTimeout(function(){ window.location.href="dashboard.html"; },220);
+  });
+})();
+</script>
+</body>
+</html>
